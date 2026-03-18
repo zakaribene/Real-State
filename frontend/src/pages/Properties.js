@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import api from '../utils/api';
 import { toast } from 'react-toastify';
-import { FaEdit, FaTrash, FaPlus, FaEye } from 'react-icons/fa';
+import { FaEdit, FaTrash, FaPlus, FaEye, FaMapMarkerAlt, FaHome, FaUserCircle, FaTag, FaMoneyBillWave, FaTimes } from 'react-icons/fa';
 import Table from '../components/Table';
 import { useSearchParams } from 'react-router-dom';
 import './ModulePage.css';
@@ -332,34 +332,96 @@ const Properties = () => {
       )}
 
       {showViewModal && viewingProperty && (
-        <div className="modal-overlay" onClick={() => setShowViewModal(false)}>
-          <div className="modal-content large" onClick={(e) => e.stopPropagation()}>
-            <h2>Property Details</h2>
-            <div className="view-content">
-              <div className="view-images">
-                {viewingProperty.images && viewingProperty.images.length > 0 ? (
-                  viewingProperty.images.map((img, idx) => (
+        <div className="modal-overlay view-overlay" onClick={() => setShowViewModal(false)}>
+          <div className="modal-content property-view-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="view-close-btn" onClick={() => setShowViewModal(false)}>
+              <FaTimes />
+            </button>
+            <div className="property-view-hero">
+              {viewingProperty.images && viewingProperty.images.length > 0 ? (
+                <>
+                  <div className="hero-main-image">
                     <img
-                      key={idx}
-                      src={`http://localhost:5000${img}?v=${encodeURIComponent(new Date(viewingProperty.updatedAt || Date.now()).getTime())}`}
-                      alt={`Property ${idx + 1}`}
+                      src={`http://localhost:5000${viewingProperty.images[0]}?v=${encodeURIComponent(new Date(viewingProperty.updatedAt || Date.now()).getTime())}`}
+                      alt="Primary Property View"
                     />
-                  ))
-                ) : (
-                  <p>No images available</p>
-                )}
-              </div>
-              <div className="view-details">
-                <p><strong>Type:</strong> {viewingProperty.propertyType?.typeName || '-'}</p>
-                <p><strong>Status:</strong> {viewingProperty.status}</p>
-                <p><strong>Location:</strong> {viewingProperty.location}</p>
-                <p><strong>Price:</strong> ${viewingProperty.price.toLocaleString()}</p>
-                <p><strong>Owner:</strong> {viewingProperty.owner?.fullName || '-'}</p>
-                <p><strong>Description:</strong> {viewingProperty.description || '-'}</p>
-              </div>
+                    <div className="hero-price-tag">
+                      ${viewingProperty.price.toLocaleString()}
+                    </div>
+                  </div>
+                  {viewingProperty.images.length > 1 && (
+                    <div className="hero-sub-images">
+                      {viewingProperty.images.slice(1).map((img, idx) => (
+                        <div key={idx} className="sub-image-wrapper">
+                          <img
+                            src={`http://localhost:5000${img}?v=${encodeURIComponent(new Date(viewingProperty.updatedAt || Date.now()).getTime())}`}
+                            alt={`Property View ${idx + 2}`}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="hero-no-image">
+                  <FaHome className="no-image-icon" />
+                  <p>No images available for this property</p>
+                </div>
+              )}
             </div>
-            <div className="modal-actions">
-              <button onClick={() => setShowViewModal(false)}>Close</button>
+
+            <div className="property-view-body">
+              <div className="property-view-header">
+                <h2>{viewingProperty.propertyType?.typeName || 'Real Estate Property'}</h2>
+                <span className={`status-badge ${viewingProperty.status.toLowerCase()} large-badge`}>
+                  {viewingProperty.status}
+                </span>
+              </div>
+
+              <div className="property-details-grid">
+                <div className="detail-card">
+                  <FaMapMarkerAlt className="detail-icon color-location" />
+                  <div className="detail-info">
+                    <span className="detail-label">Location</span>
+                    <span className="detail-value">{viewingProperty.location}</span>
+                  </div>
+                </div>
+
+                <div className="detail-card">
+                  <FaHome className="detail-icon color-type" />
+                  <div className="detail-info">
+                    <span className="detail-label">Property Type</span>
+                    <span className="detail-value">{viewingProperty.propertyType?.typeName || '-'}</span>
+                  </div>
+                </div>
+
+                <div className="detail-card">
+                  <FaMoneyBillWave className="detail-icon color-price" />
+                  <div className="detail-info">
+                    <span className="detail-label">Price</span>
+                    <span className="detail-value">${viewingProperty.price.toLocaleString()}</span>
+                  </div>
+                </div>
+
+                <div className="detail-card">
+                  <FaUserCircle className="detail-icon color-owner" />
+                  <div className="detail-info">
+                    <span className="detail-label">Owner</span>
+                    <span className="detail-value">{viewingProperty.owner?.fullName || '-'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="property-description-section">
+                <h3>Description</h3>
+                <div className="description-box">
+                  {viewingProperty.description ? (
+                    <p>{viewingProperty.description}</p>
+                  ) : (
+                    <p className="no-description">No description provided for this property.</p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>

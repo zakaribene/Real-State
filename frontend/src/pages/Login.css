@@ -1,35 +1,104 @@
-.login-container {
+/* Reset page body to ensure fill */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.login-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f8fafc;
+}
+
+/* Image Side */
+.login-image-side {
+  flex: 1.2;
+  /* Takes a bit more than half on very wide screens */
+  background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2075&q=80');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.4) 50%, rgba(15, 23, 42, 0.1) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 40px 60px;
+}
+
+.overlay-content {
+  color: white;
+  max-width: 500px;
+  animation: fadeIn 1s ease-out;
+}
+
+.overlay-icon {
+  font-size: 3rem;
+  color: #3b82f6;
+  margin-bottom: 20px;
+}
+
+.overlay-content h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 0 15px 0;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.overlay-content p {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Form Side */
+.login-form-side {
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
+  background: white;
+  padding: 40px;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+  /* Soft shadow from the form over the image on large screens */
+  z-index: 10;
 }
 
 .login-card {
-  background: white;
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
   width: 100%;
-  max-width: 400px;
+  max-width: 440px;
+  animation: slideUp 0.6s ease-out;
 }
 
 .login-header {
-  text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
 }
 
 .login-header h1 {
-  color: #1e40af;
-  margin-bottom: 10px;
-  font-size: 2rem;
+  color: #0f172a;
+  margin-bottom: 12px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
 .login-header p {
-  color: #666;
-  font-size: 0.95rem;
+  color: #64748b;
+  font-size: 1rem;
 }
 
 .login-form {
@@ -38,49 +107,171 @@
 }
 
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 8px;
-  color: #333;
-  font-weight: 500;
+  margin-bottom: 10px;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
-.form-group input {
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+.login-form .input-with-icon input {
+  box-sizing: border-box;
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  padding: 14px 14px 14px 45px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
   font-size: 1rem;
-  transition: border-color 0.3s;
+  color: #0f172a;
+  background-color: #f8fafc;
+  transition: all 0.3s;
 }
 
-.form-group input:focus {
+.login-form .input-with-icon input:focus {
   outline: none;
-  border-color: #1e40af;
+  border-color: #3b82f6;
+  background-color: white;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+}
+
+.login-form .input-with-icon input:focus+.input-icon,
+.login-form .input-with-icon input:not(:placeholder-shown)~.input-icon {
+  color: #3b82f6;
+  /* Make icon blue when focused or filled */
+}
+
+/* Trick: order matters for CSS adjacent sibling selector, 
+   so we want the icon before the input in HTML, but to style the icon based on input focus, 
+   we can use the :focus-within pseudo class on the wrapper instead */
+.input-with-icon:focus-within .input-icon {
+  color: #3b82f6;
+}
+
+.login-form .input-with-icon input::placeholder {
+  color: #94a3b8;
 }
 
 .login-btn {
   width: 100%;
-  padding: 12px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 16px;
+  margin-top: 10px;
+  background: #2563eb;
   color: white;
   border: none;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
 .login-btn:hover:not(:disabled) {
+  background: #1d4ed8;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.login-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .login-btn:disabled {
-  opacity: 0.6;
+  background: #94a3b8;
+  box-shadow: none;
   cursor: not-allowed;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .login-wrapper {
+    flex-direction: column;
+  }
+
+  .login-image-side {
+    flex: none;
+    height: 250px;
+    /* Small header image on mobile */
+  }
+
+  .image-overlay {
+    padding: 20px 30px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.6);
+    /* Even darker for mobile readability */
+  }
+
+  .overlay-content h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .overlay-content p {
+    font-size: 1rem;
+    display: none;
+    /* Hide description on mobile to save space */
+  }
+
+  .overlay-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    display: none;
+  }
+
+  .login-form-side {
+    flex: 1;
+    border-radius: 30px 30px 0 0;
+    /* Curve the top edges where it meets the image */
+    margin-top: -30px;
+    /* Pull it up over the image */
+    padding: 40px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-header h1 {
+    font-size: 1.8rem;
+  }
 }
